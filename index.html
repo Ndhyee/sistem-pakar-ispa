@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Pakar Diagnosa ISPA</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 1000px;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h2 {
+            margin: 0;
+            color: #3f3d56;
+        }
+
+        .header p {
+            margin-top: 8px;
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* ===== BIODATA ===== */
+        .biodata {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px 20px;
+            margin-bottom: 30px;
+        }
+
+        .biodata label {
+            display: flex;
+            flex-direction: column;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .biodata input,
+        .biodata select {
+            margin-top: 6px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        /* ===== GEJALA ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px 25px;
+        }
+
+        .grid label {
+            display: flex;
+            align-items: center;
+            font-size: 14.5px;
+            background: #f3f4ff;
+            padding: 8px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .grid label:hover {
+            background: #e8eaff;
+        }
+
+        input[type="checkbox"] {
+            margin-right: 8px;
+            transform: scale(1.1);
+        }
+
+        .kode {
+            font-weight: bold;
+            color: #5a5fd7;
+            margin-right: 6px;
+            min-width: 40px;
+        }
+
+        button {
+            margin-top: 30px;
+            width: 100%;
+            padding: 14px;
+            font-size: 17px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.95;
+            transform: translateY(-1px);
+        }
+
+        .hasil {
+            margin-top: 30px;
+            padding: 22px;
+            background: #f0f3ff;
+            border-left: 6px solid #667eea;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #3f3d56;
+        }
+
+        .footer {
+            margin-top: 18px;
+            font-size: 13px;
+            color: #777;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            .biodata {
+                grid-template-columns: 1fr;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>Sistem Pakar Diagnosa Penyakit ISPA</h2>
+        <p>Isi biodata pasien dan pilih gejala yang dialami</p>
+    </div>
+
+    <!-- BIODATA -->
+    <div class="biodata">
+        <label>Nama Pasien
+            <input type="text" id="nama" placeholder="Masukkan nama pasien">
+        </label>
+
+        <label>Umur
+            <input type="number" id="umur" placeholder="Umur (tahun)">
+        </label>
+
+        <label>Jenis Kelamin
+            <select id="jk">
+                <option value="">-- Pilih --</option>
+                <option>Laki-laki</option>
+                <option>Perempuan</option>
+            </select>
+        </label>
+
+        <label>Alamat
+            <input type="text" id="alamat" placeholder="Alamat pasien">
+        </label>
+    </div>
+
+    <!-- GEJALA -->
+    <form>
+        <div class="grid">
+            <label><input type="checkbox" value="G001"><span class="kode">G001</span>Demam</label>
+            <label><input type="checkbox" value="G002"><span class="kode">G002</span>Batuk</label>
+            <label><input type="checkbox" value="G003"><span class="kode">G003</span>Pilek / hidung berair</label>
+            <label><input type="checkbox" value="G004"><span class="kode">G004</span>Hidung tersumbat</label>
+            <label><input type="checkbox" value="G005"><span class="kode">G005</span>Ingus kuning / hijau</label>
+            <label><input type="checkbox" value="G006"><span class="kode">G006</span>Sesak napas</label>
+            <label><input type="checkbox" value="G007"><span class="kode">G007</span>Napas cepat</label>
+            <label><input type="checkbox" value="G009"><span class="kode">G009</span>Sakit kepala</label>
+            <label><input type="checkbox" value="G010"><span class="kode">G010</span>Batuk kering</label>
+            <label><input type="checkbox" value="G011"><span class="kode">G011</span>Batuk berdahak</label>
+            <label><input type="checkbox" value="G012"><span class="kode">G012</span>Sakit tenggorokan</label>
+            <label><input type="checkbox" value="G013"><span class="kode">G013</span>Suara serak</label>
+            <label><input type="checkbox" value="G015"><span class="kode">G015</span>Nyeri telinga</label>
+            <label><input type="checkbox" value="G016"><span class="kode">G016</span>Tenggorokan merah & bengkak</label>
+            <label><input type="checkbox" value="G021"><span class="kode">G021</span>Nyeri sendi</label>
+            <label><input type="checkbox" value="G022"><span class="kode">G022</span>Menggigil</label>
+            <label><input type="checkbox" value="G025"><span class="kode">G025</span>Mual / muntah</label>
+            <label><input type="checkbox" value="G026"><span class="kode">G026</span>Nyeri bahu / punggung</label>
+            <label><input type="checkbox" value="G028"><span class="kode">G028</span>Drooling</label>
+            <label><input type="checkbox" value="G030"><span class="kode">G030</span>Suara hilang</label>
+            <label><input type="checkbox" value="G032"><span class="kode">G032</span>Sianosis</label>
+        </div>
+
+        <button type="button" onclick="diagnosa()">🔍 Proses Diagnosa</button>
+    </form>
+
+    <div class="hasil" id="hasil">Silakan isi biodata dan pilih gejala</div>
+
+    <div class="footer">
+        Sistem Pakar ISPA – Metode Forward Chaining
+    </div>
+</div>
+
+<script>
+function diagnosa() {
+    let nama = document.getElementById("nama").value;
+    let umur = document.getElementById("umur").value;
+    let jk = document.getElementById("jk").value;
+
+    let checked = document.querySelectorAll('input[type=checkbox]:checked');
+    let gejala = [];
+    checked.forEach(item => gejala.push(item.value));
+
+    let penyakit = "Tidak dapat ditentukan";
+
+    if (["G003","G004","G005","G009"].every(g => gejala.includes(g)))
+        penyakit = "Sinusitis";
+    else if (["G012","G015","G016","G001"].every(g => gejala.includes(g)))
+        penyakit = "Tonsilitis";
+    else if (["G012","G001","G002","G009"].every(g => gejala.includes(g)))
+        penyakit = "Faringitis";
+    else if (["G013","G030","G002","G012"].every(g => gejala.includes(g)))
+        penyakit = "Laringitis";
+    else if (["G002","G011","G006","G007"].every(g => gejala.includes(g)))
+        penyakit = "Bronkitis";
+    else if (["G006","G007","G002","G032"].every(g => gejala.includes(g)))
+        penyakit = "Bronkiolitis";
+    else if (["G001","G002","G011","G007","G006"].every(g => gejala.includes(g)))
+        penyakit = "Pneumonia";
+    else if (["G026","G021","G001","G002"].every(g => gejala.includes(g)))
+        penyakit = "Pleuritis";
+    else if (["G012","G013","G028","G006"].every(g => gejala.includes(g)))
+        penyakit = "Epiglotitis";
+    else if (["G002","G003","G004","G001"].every(g => gejala.includes(g)))
+        penyakit = "Common Cold";
+    else if (["G001","G002","G021","G022"].every(g => gejala.includes(g)))
+        penyakit = "Influenza Like Illness (ILI)";
+    else if (["G002","G010","G001","G025"].every(g => gejala.includes(g)))
+        penyakit = "Pertusis";
+
+    document.getElementById("hasil").innerHTML =
+        "📋 <b>Data Pasien</b><br>" +
+        "Nama: " + nama + "<br>" +
+        "Umur: " + umur + " tahun<br>" +
+        "Jenis Kelamin: " + jk + "<br><br>" +
+        "🩺 <b>Hasil Diagnosa:</b><br>" + penyakit;
+}
+</script>
+
+</body>
+</html>
